@@ -6,9 +6,9 @@
 
 *Über 80 Projekte in mehr als 20 Jahren. Nachfolgend der durchsuchbare Katalog: aktuelle DARC-Eigenentwicklungen sowie eine Auswahl der Interim-Referenzmandate, Bundeswehr und UAV.*
 
-[![Profil](https://img.shields.io/badge/←_zurück_zum_Profil-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/frank-wichert)
-[![Web](https://img.shields.io/badge/darc--transform.de-1F2937?style=for-the-badge&logo=googlechrome&logoColor=white)](https://darc-transform.de)
-[![Architektur](https://img.shields.io/badge/darion--architecture-2563EB?style=for-the-badge&logo=github&logoColor=white)](https://github.com/frank-wichert/darion-architecture)
+[![Profil](https://img.shields.io/badge/←_zurück_zum_Profil-161513?style=flat-square&logo=github&logoColor=white)](https://github.com/frank-wichert)
+[![Web](https://img.shields.io/badge/darc--transform.de-161513?style=flat-square)](https://darc-transform.de)
+[![Architektur](https://img.shields.io/badge/darion--architecture-7D6129?style=flat-square&logo=github&logoColor=white)](https://github.com/frank-wichert/darion-architecture)
 
 </div>
 
@@ -355,8 +355,8 @@ Die `🏷️`-Zeilen nutzen durchgängig diese Kategorien, damit die Volltext-Su
 
 <div align="center">
 
-[![← zurück zum Profil](https://img.shields.io/badge/←_zurück_zum_Profil-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/frank-wichert)
-[![Termin buchen](https://img.shields.io/badge/📅_Termin_buchen-2563EB?style=for-the-badge)](https://book.darion-ai.de)
+[![← zurück zum Profil](https://img.shields.io/badge/←_zurück_zum_Profil-161513?style=flat-square&logo=github&logoColor=white)](https://github.com/frank-wichert)
+[![Termin buchen](https://img.shields.io/badge/📅_Termin_buchen-7D6129?style=flat-square)](https://book.darion-ai.de)
 
 *DARC Management UG · Gevelsberg · [darc-transform.de](https://darc-transform.de)*
 

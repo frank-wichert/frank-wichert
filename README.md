@@ -1,28 +1,20 @@
 <div align="center">
 
-<img src="./assets/avatar.png" alt="Frank Wichert" width="200" />
+<img src="./assets/portrait-rund.webp" alt="Frank Wichert" width="180" />
 
 # Frank Wichert
 
-[![Rollen](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=2563EB&center=true&vCenter=true&width=620&lines=Interim+Manager+%C2%B7+CIO;KI-Architekt+%26+Krisenmanager;Digitalisierung+%C2%B7+NIS2+%C2%B7+ISO+27001;48h+einsatzbereit)](https://darc-transform.de)
+**Interim Manager · CIO/CAIO · KI-Architekt · Autor**
 
-*DARC Management UG · Gevelsberg*
+*DARC Management UG · Gevelsberg · 48h einsatzbereit*
+
+<a href="https://wichert.ai"><img src="https://img.shields.io/badge/wichert.ai-161513?style=flat-square" alt="wichert.ai"></a> <a href="https://darc-transform.de"><img src="https://img.shields.io/badge/darc--transform.de-161513?style=flat-square" alt="darc-transform.de"></a> <a href="https://darion-ai.de"><img src="https://img.shields.io/badge/darion--ai.de-161513?style=flat-square" alt="darion-ai.de"></a> <a href="https://www.linkedin.com/in/frank-wichert-5b0017294/"><img src="https://img.shields.io/badge/LinkedIn-161513?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+
+<a href="https://book.darion-ai.de"><img src="https://img.shields.io/badge/Termin_buchen-7D6129?style=flat-square" alt="Termin buchen"></a> <a href="mailto:frank.wichert@darc-mgt.de?subject=Keynote-Anfrage"><img src="https://img.shields.io/badge/Keynote_anfragen-7D6129?style=flat-square" alt="Keynote anfragen"></a> <a href="./projekte/"><img src="https://img.shields.io/badge/Projekte_%26_Referenzen-7D6129?style=flat-square" alt="Projekte & Referenzen"></a> <a href="https://frank-wichert.github.io/frank-wichert/"><img src="https://img.shields.io/badge/Profil--Website-7D6129?style=flat-square" alt="Profil-Website"></a>
 
 📘 Neues Buch: **[Führung, Verantwortung und der KI-Dschungel](https://wichert.ai/#buch)** · erscheint 01/2027
 
-[![Web](https://img.shields.io/badge/darc--transform.de-1F2937?style=for-the-badge&logo=googlechrome&logoColor=white)](https://darc-transform.de)
-[![DARION](https://img.shields.io/badge/darion--ai.de-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://darion-ai.de)
-[![wichert.ai](https://img.shields.io/badge/wichert.ai-9A7838?style=for-the-badge&logo=googlechrome&logoColor=white)](https://wichert.ai)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/frank-wichert-5b0017294/)
-[![Email](https://img.shields.io/badge/frank.wichert%40darc--mgt.de-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:frank.wichert@darc-mgt.de)
-
-[![Termin buchen](https://img.shields.io/badge/📅_Termin_buchen-2563EB?style=for-the-badge)](https://book.darion-ai.de)
-[![Keynote anfragen](https://img.shields.io/badge/🎤_Keynote_anfragen-7C3AED?style=for-the-badge)](mailto:frank.wichert@darc-mgt.de?subject=Keynote-Anfrage)
-[![Verfügbar](https://img.shields.io/badge/48h_einsatzbereit-22C55E?style=for-the-badge)]()
-[![Projekte & Referenzen](https://img.shields.io/badge/📂_Projekte_&_Referenzen-1F2937?style=for-the-badge)](./projekte/)
-[![Profil-Website](https://img.shields.io/badge/🌐_Profil--Website-1F2937?style=for-the-badge)](https://frank-wichert.github.io/frank-wichert/)
-
-![Profil-Aufrufe](https://komarev.com/ghpvc/?username=frank-wichert&style=flat&color=2563EB&label=Profil-Aufrufe)
+<img src="https://komarev.com/ghpvc/?username=frank-wichert&style=flat-square&color=7D6129&label=Profil-Aufrufe" alt="Profil-Aufrufe" />
 
 </div>
 
@@ -48,49 +40,56 @@ Als ehemaliger Soldat auf Zeit (12 Jahre) verbinde ich operative Klarheit mit st
 
 > *Souveräne KI auf eigener Hardware: eigene Plattform, eigene Koordination, eigenes Modell.*
 
-- **DARION-AI-Core**: die souveräne KI-Plattform auf eigenen dedizierten Servern und eigenem GPU-Pool. Offene Modelle laufen lokal, ohne Cloud-Fallback.
-- **TINA**: die KI-Koordinatorin per Chat. Sie verteilt Entwicklungsaufträge an Modelle, lässt jedes Ergebnis unabhängig prüfen und übernimmt nur per Pull-Request.
-- **WYPS79**: das eigene Sprachmodell von DARC. Es wird von Grund auf selbst trainiert, ohne fremde Gewichte und ohne Basismodell eines Drittanbieters; die erste Stufe ist im Training. Dazu gehört eine Sicherheits-Spezialisierung mit harten Abnahmegrenzen.
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**🏛️ DARION-AI-Core**
+
+Souveräne KI-Plattform auf eigenen dedizierten Servern und eigenem GPU-Pool. Offene Modelle laufen lokal, ohne Cloud-Fallback.
+
+</td>
+<td width="33%" valign="top">
+
+**🧭 TINA**
+
+KI-Koordinatorin per Chat. Verteilt Entwicklungsaufträge an Modelle, lässt jedes Ergebnis unabhängig prüfen und übernimmt nur per Pull-Request.
+
+</td>
+<td width="33%" valign="top">
+
+**🧠 WYPS79**
+
+Eigenes Sprachmodell von DARC, von Grund auf selbst trainiert, ohne fremde Gewichte. Die erste Stufe ist im Training, dazu eine Sicherheits-Spezialisierung mit harten Abnahmegrenzen.
+
+</td>
+</tr>
+</table>
 
 ---
 
 ## Architektur im Überblick
 
-> *Souveräne KI-Plattform auf eigener Hardware: IT-Sicherheit und Compliance als Fundament, nicht als Nachgedanke.*
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/diagramme/architektur-dunkel.svg">
+  <img src="./assets/diagramme/architektur-hell.svg" alt="Architektur DARION-AI-Core: Zugang, DARION-AI_v2, vier eigene Server, GPU-Pool mit WYPS79, Sicherheit und Betrieb" width="100%">
+</picture>
 
-```mermaid
-flowchart TD
-    U["👤 Nutzer · Pilotkunden"] --> CF["Cloudflare WAF · Access · Zero-Trust"]
-    CF --> MESH["Mesh-VPN · Reverse-Proxy"]
+<details>
+<summary><b>TINA und WYPS79 im Detail</b></summary>
+<br/>
 
-    subgraph CORE["DARION-AI-Core · eigene dedizierte Server"]
-        KERN["Kern<br/>TINA · Wissensspeicher"]
-        COMM["Kommunikation<br/>WICONU · E2EE"]
-        CODE["Coding<br/>Werkbank · Forgejo · CI"]
-        TEST["Test<br/>Staging · Abnahme"]
-    end
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/diagramme/tina-dunkel.svg">
+  <img src="./assets/diagramme/tina-hell.svg" alt="TINA: Auftrag im Chat, Planung, Umsetzung, unabhängige Prüfung, Freigabe durch den Menschen, Pull-Request" width="100%">
+</picture>
 
-    subgraph GPU["GPU-Pool"]
-        INF["Inferenz<br/>offene Modelle lokal"]
-        TRAIN["Training · Tuning · Evaluation<br/>WYPS79"]
-    end
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/diagramme/wyps79-dunkel.svg">
+  <img src="./assets/diagramme/wyps79-hell.svg" alt="WYPS79: eigener Korpus, Training von Grund auf, Prüfung, Einsatz; Ergebnisse fließen zurück" width="100%">
+</picture>
 
-    MESH --> KERN
-    MESH --> COMM
-    MESH --> V2["DARION-AI_v2<br/>Business OS · FORCE RLS · MCP"]
-    KERN --> CODE
-    CODE --> TEST
-    KERN --> INF
-    V2 --> INF
-    INF --> TRAIN
-    CORE --> SEC["🔐 Vault · OIDC · MFA · Passkeys"]
-    CORE --> OBS["📊 Totmannschalter · Backup · Monitoring"]
-
-    classDef edge fill:#1F2937,stroke:#2563EB,color:#fff;
-    classDef sec fill:#7C3AED,stroke:#fff,color:#fff;
-    class CF,MESH edge;
-    class SEC,KERN,TRAIN,V2 sec;
-```
+</details>
 
 > 📐 **Vertiefung:** [**darion-architecture**](https://github.com/frank-wichert/darion-architecture) — öffentliche Architektur-Vitrine mit Diagramm, Bausteinen und Sicherheits-Prinzipien.
 
@@ -109,6 +108,13 @@ flowchart TD
 | 5 | **[WICONU](https://wiconu.com): sichere Kommunikation** | Ende-zu-Ende-verschlüsselte Kommunikation mit Projekträumen, gemeinsamen Aufgaben und bewusster Unterstützung durch Tina; native iOS-App und Web-Zugang, entwickelt in Deutschland. Nachfolger der bisherigen self-hosted Matrix-Umgebung | Interner Pilot, iOS-App in Entwicklung | E2EE · iOS (nativ) · Web-Client · Passkeys (geplant) |
 | 6 | **DARION-AI v1 (2024 bis 2026): abgelöst durch v2** | Erste Generation der Business-Suite mit 24 Fachmodulen, davon 21 freigeschaltet (u. a. Finanzen, Buchhaltung mit DATEV-Export, Berichte, Shop, Newsletter-Automation, PWA mit Web-Push, ISMS, DSGVO); Meetings, sicherer Datenaustausch und KI-Schulung nach EU AI Act Art. 4 im Ausbau. Postfach, Personal und Sprach-KI gehen in v2 über | Abgelöst (12/2026) | Next.js · PostgreSQL RLS · K3s · CloudNativePG · RAG · OpenTelemetry |
 | 7 | **Eigene CI und Code-Hosting** | Self-hosted Forgejo mit eigenen Runner-VMs auf dediziertem Server; Builds, Tests und Sicherheitsprüfungen laufen auf eigener Hardware statt in fremden CI-Diensten | In Betrieb (12/2026) | Forgejo · Forgejo Actions · VMs · Totmannschalter |
+
+<details>
+<summary><b>Weitere 15 Eigenentwicklungen</b> (Infrastruktur, Wissen, KI-Assistenten, Konzepte)</summary>
+<br/>
+
+| # | Projekt | Beschreibung | Status | Tech-Stack |
+|---|---------|--------------|--------|------------|
 | 8 | **Wissens-Architektur & Self-Hosted-Wiki** | Souveräner Knowledge-Hub auf Outline (docs.darion-ai.tech) mit SSO und Federation zum Agenten-Wissensspeicher | Produktiv | Outline · Keycloak · Cloudflare Access · PostgreSQL · MinIO |
 | 9 | **KI-Governance — Supporter ⇄ Assistenz** | Hart getrennte interne KI-Rollen nach Least-Privilege (ERP-Supporter ohne Dokumente vs. need-to-know-RAG-Assistenz), durchgesetzt in der DB statt im Prompt, EU-AI-Act-konform | Konzept build-ready | PostgreSQL RLS · JWT · RAG · EU AI Act Art. 50 · Redact-before-Embed |
 | 10 | **Identity-, Geheimnis- & Schlüssel-Management** | Dualer Vault-Ansatz mit zweiter Vertrauenslinie, dokumentiertem Schlüssel-Lebenszyklus, Service-Accounts und scoped-Token-Minting | In Betrieb | Vaultwarden · 1Password · OIDC · MFA · TLS · Append-Only |
@@ -124,6 +130,8 @@ flowchart TD
 | 20 | **Clentaro — Koordinationsschicht für MVZ und Praxen** | Produktthese „CareLoop": Versorgung als Strom aus Erwartungen, Verantwortlichkeiten, Übergaben und Abschlüssen („Wer hat gerade den Ball?"). Arbeitet neben dem bestehenden Praxisverwaltungssystem und ersetzt es nicht: keine Abrechnung, kein eRezept, keine medizinische Ersteinschätzung. Architektur: kanonisches Domänenmodell mit austauschbaren Adaptern am Rand (GDT als Einstieg, FHIR R4 als Projektion), Mandantentrennung per FORCE RLS und eigener Datenbank-Cluster je Kunde. Betrieb als Dienst im Inland, eigener Sicherheitsnachweis als Ziel (ISO 27001, danach BSI C5). Jede Lieferung wird unabhängig mit Messungen und Negativproben geprüft, bevor Fachfunktionen entstehen | Pausiert (10/2026) | Kotlin · Spring Boot · PostgreSQL RLS · Flyway · FHIR R4 · GDT |
 | 21 | **Aquakultur-KI — Kamera- und Sensor-Intelligenz für Kreislaufanlagen** | Gemeinsamer Ereignis-Stack für Wasser-Container und Garnelenzucht: Kamera-Ereignisse über Frigate mit MQTT, Über-Wasser-Kamera zur Zählung und Längenmessung, lizenzsichere Detektoren (Apache-2.0) und eigene Modelle mit Messbank; zentrale KI für Zeitreihen, Prognosen und Berichte ausschließlich beobachtend und empfehlend, nie als Aktor; Sicherheit über harte Interlocks ohne Rechner; Rechtsrahmen (EU AI Act, CRA, Tierschutz) recherchiert und entschieden | Konzept, Entscheidungen getroffen | Frigate · MQTT · ONVIF Profile T · RT-DETR/RF-DETR · VictoriaMetrics · CloudNativePG · Chronos-2 |
 | 22 | **Betriebs-Wächter — Totmannschalter für jeden Automaten** | Bauprinzip für Skripte, Cronjobs und Dienste: sicher, nachhaltig, modular, flexibel, gemonitored, reviewt. Jeder Automat schreibt einen Zeitstempel, ein Wächter alarmiert bei Überalterung über Push und meldet die Entwarnung; Flotten-Audit deckte stille Ausfälle auf, die ein Erfolgslog jahrelang verdeckt hätte („ein grüner Lauf ist kein Ergebnis") | In Betrieb | healthchecks · ntfy · Bash · cron/systemd · Prometheus |
+
+</details>
 
 ---
 
@@ -148,6 +156,10 @@ flowchart TD
 ---
 
 ## Tech-Stack
+
+<details>
+<summary><b>Sprachen, Plattform, KI, Infrastruktur und Sicherheit</b> (aufklappen)</summary>
+<br/>
 
 **Sprachen & Runtime**
 
@@ -228,18 +240,20 @@ flowchart TD
 ![Outline](https://img.shields.io/badge/Outline-0E1318?style=flat)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
 
+</details>
+
 ---
 
 ## IT-Sicherheit & Compliance
 
 > *Querschnitt über alle Projekte — von Beginn an mitgedacht.*
 
-![DSGVO](https://img.shields.io/badge/DSGVO-1F2937?style=for-the-badge)
-![EU AI Act](https://img.shields.io/badge/EU_AI_Act_Art._50-1F2937?style=for-the-badge)
-![NIS2](https://img.shields.io/badge/NIS_2.0-1F2937?style=for-the-badge)
-![ISO 27001](https://img.shields.io/badge/ISO_27001%3A2022-1F2937?style=for-the-badge)
-![BSI Grundschutz](https://img.shields.io/badge/BSI_Grundschutz-1F2937?style=for-the-badge)
-![BSI C5](https://img.shields.io/badge/BSI_C5%3A2026-1F2937?style=for-the-badge)
+![DSGVO](https://img.shields.io/badge/DSGVO-161513?style=flat-square)
+![EU AI Act](https://img.shields.io/badge/EU_AI_Act_Art._50-161513?style=flat-square)
+![NIS2](https://img.shields.io/badge/NIS_2.0-161513?style=flat-square)
+![ISO 27001](https://img.shields.io/badge/ISO_27001%3A2022-161513?style=flat-square)
+![BSI Grundschutz](https://img.shields.io/badge/BSI_Grundschutz-161513?style=flat-square)
+![BSI C5](https://img.shields.io/badge/BSI_C5%3A2026-161513?style=flat-square)
 
 **Operative Säulen:** Vault & Schlüssel-Lifecycle · Append-Only-Backup · Mesh-VPN-Default · E2EE-Kommunikation
 
@@ -251,7 +265,7 @@ Vorträge und Keynotes zu KI, Digitalisierung und Führung — u. a. bei den **A
 
 **Themenfelder:** KI im Mittelstand · Digitale Transformation · Führung in der Krise · Souveräne KI & NIS 2.0
 
-[![Keynote anfragen](https://img.shields.io/badge/🎤_Keynote_anfragen-7C3AED?style=for-the-badge)](mailto:frank.wichert@darc-mgt.de?subject=Keynote-Anfrage)
+[![Keynote anfragen](https://img.shields.io/badge/🎤_Keynote_anfragen-7D6129?style=flat-square)](mailto:frank.wichert@darc-mgt.de?subject=Keynote-Anfrage)
 
 ---
 
