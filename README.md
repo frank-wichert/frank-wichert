@@ -8,8 +8,11 @@
 
 *DARC Management UG · Gevelsberg*
 
+📘 Neues Buch: **[Führung, Verantwortung und der KI-Dschungel](https://wichert.ai/#buch)** · erscheint 01/2027
+
 [![Web](https://img.shields.io/badge/darc--transform.de-1F2937?style=for-the-badge&logo=googlechrome&logoColor=white)](https://darc-transform.de)
 [![DARION](https://img.shields.io/badge/darion--ai.de-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white)](https://darion-ai.de)
+[![wichert.ai](https://img.shields.io/badge/wichert.ai-9A7838?style=for-the-badge&logo=googlechrome&logoColor=white)](https://wichert.ai)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/frank-wichert-5b0017294/)
 [![Email](https://img.shields.io/badge/frank.wichert%40darc--mgt.de-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:frank.wichert@darc-mgt.de)
 
@@ -41,76 +44,86 @@ Als ehemaliger Soldat auf Zeit (12 Jahre) verbinde ich operative Klarheit mit st
 
 ---
 
+## Schwerpunkt jetzt
+
+> *Souveräne KI auf eigener Hardware: eigene Plattform, eigene Koordination, eigenes Modell.*
+
+- **DARION-AI-Core**: die souveräne KI-Plattform auf eigenen dedizierten Servern und eigenem GPU-Pool. Offene Modelle laufen lokal, ohne Cloud-Fallback.
+- **TINA**: die KI-Koordinatorin per Chat. Sie verteilt Entwicklungsaufträge an Modelle, lässt jedes Ergebnis unabhängig prüfen und übernimmt nur per Pull-Request.
+- **WYPS79**: das eigene Sprachmodell. Es wird selbst trainiert, ohne fremde Gewichte, und lernt aus eigenen, geprüften Projekten. Dazu gehört eine Sicherheits-Spezialisierung mit harten Abnahmegrenzen.
+
+---
+
 ## Architektur im Überblick
 
-> *Souveräne, mandantenfähige Plattform — IT-Sicherheit und Compliance als Fundament, nicht als Nachgedanke.*
+> *Souveräne KI-Plattform auf eigener Hardware: IT-Sicherheit und Compliance als Fundament, nicht als Nachgedanke.*
 
 ```mermaid
 flowchart TD
-    U["👤 Mandanten / Pilotkunden"] --> CF["Cloudflare WAF · Access · Zero-Trust"]
-    CF --> MESH["Mesh-VPN · Reverse-Proxy<br/>5 VPS + 2 Bare-Metal CPU/GPU"]
+    U["👤 Nutzer · Pilotkunden"] --> CF["Cloudflare WAF · Access · Zero-Trust"]
+    CF --> MESH["Mesh-VPN · Reverse-Proxy"]
 
-    subgraph CLUSTER["K3s-Cluster · Multi-Tenancy"]
-        SAAS["DARION-AI SaaS<br/>24 Module · 21 live"]
-        CORE["DARION Core + Tina<br/>KI-Agenten-Orchestrierung"]
-        WIKI["Wissens-Hub<br/>Outline / RAG"]
+    subgraph CORE["DARION-AI-Core · eigene dedizierte Server"]
+        KERN["Kern<br/>TINA · Wissensspeicher"]
+        COMM["Kommunikation<br/>WICONU · E2EE"]
+        CODE["Coding<br/>Werkbank · Forgejo · CI"]
+        TEST["Test<br/>Staging · Abnahme"]
     end
 
-    MESH --> SAAS
-    MESH --> CORE
-    MESH --> WIKI
+    subgraph GPU["GPU-Pool"]
+        INF["Inferenz<br/>offene Modelle lokal"]
+        TRAIN["Training · Tuning · Evaluation<br/>WYPS79"]
+    end
 
-    SAAS --> DATA[("CNPG · PostgreSQL<br/>HA + Pooler")]
-    CORE --> KG[("Neo4j · Knowledge-Graph")]
-    CORE --> LLM["Multi-LLM-Routing<br/>lokale & externe LLM"]
-    SAAS --> SEC["🔐 Vault · OIDC · MFA"]
-    CORE --> SEC
-    CLUSTER --> OBS["📊 Observability<br/>OpenTelemetry · Prometheus · Backup"]
+    MESH --> KERN
+    MESH --> COMM
+    MESH --> V2["DARION-AI_v2<br/>Business OS · FORCE RLS · MCP"]
+    KERN --> CODE
+    CODE --> TEST
+    KERN --> INF
+    V2 --> INF
+    INF --> TRAIN
+    CORE --> SEC["🔐 Vault · OIDC · MFA · Passkeys"]
+    CORE --> OBS["📊 Totmannschalter · Backup · Monitoring"]
 
     classDef edge fill:#1F2937,stroke:#2563EB,color:#fff;
     classDef sec fill:#7C3AED,stroke:#fff,color:#fff;
     class CF,MESH edge;
-    class SEC,SAAS,CORE sec;
+    class SEC,KERN,TRAIN,V2 sec;
 ```
 
 > 📐 **Vertiefung:** [**darion-architecture**](https://github.com/frank-wichert/darion-architecture) — öffentliche Architektur-Vitrine mit Diagramm, Bausteinen und Sicherheits-Prinzipien.
 
 ---
 
-## Aktuelle DARC-Eigenentwicklungen — seit 08/2024
+## Aktuelle DARC-Eigenentwicklungen (seit 08/2024)
 
 > *Seit Q3 2024 baue ich als Lead Architect mit einem Kernteam (zwei Entwickler plus AI-Pair-Programming) produktive Plattformen und Infrastruktur-Bausteine auf. Eigenentwicklung mit Pilotkunden, Multi-Tenancy als Fundament, IT-Sicherheit und Compliance von Beginn an mitgedacht.*
 
 | # | Projekt | Beschreibung | Status | Tech-Stack |
 |---|---------|--------------|--------|------------|
-| 1 | **DARION-AI — Multi-Tenant SaaS** | Modulare Business-Suite mit 24 Fachmodulen, davon 21 verfügbar (u. a. Finanzen, Buchhaltung, HR, Zeiterfassung, Vertrieb, Marketing, Projekte/PSA, Verträge, E-Rechnung, Einkauf, Lager, Shop, IT-Management, Tickets, DMS, Wissen, ISMS, DSGVO-Compliance, Berichte), 3 im Ausbau (Meetings, Kalender, Works); 14 Tage kostenlos testbar, Mandant in Minuten angelegt; Multi-LLM-Routing, RAG-Layer, Live-Cockpit, CNPG-HA mit Pooler, CI/CD ≥80 % Coverage | GA 03.09.2026 | FastAPI · Next.js 15 · K3s · CloudNativePG · LLM-API · RAG · OpenTelemetry |
-| 2 | **Zentrale Coding-Plattform (Tina)** | Orchestrierte, autonome Software-Entwicklung mit Gewaltenteilung: lokale Code-Modelle bauen tier-basiert, ein unabhängiges Review-Modell prüft jeden Beitrag, Merge nur über Draft-PR (kein Auto-Merge). Plan-/Critic-/Recall-Rollen, Lern-Loop, 64k-Coder-Kontext | Pilot-Loop produktiv | Temporal · vLLM · MCP · Catalyst |
-| 3 | **DARION Core — Agenten-Orchestrierung** | Mixture-of-Agents-Framework mit Plan-, Critic-, Recall-Agent und Orchestrator; Unified Query Hub (6 Routen), Knowledge-Graph, 176 grüne Tests | 6 Phasen produktiv | LiteLLM · Graphiti · Neo4j · MCP · Langfuse |
-| 4 | **Wissens-Architektur & Self-Hosted-Wiki** | Souveräner Knowledge-Hub auf Outline (docs.darion-ai.tech) mit SSO und Federation zum Agenten-Wissensspeicher | Produktiv | Outline · Keycloak · Cloudflare Access · PostgreSQL · MinIO |
-| 5 | **KI-Governance — Supporter ⇄ Assistenz** | Hart getrennte interne KI-Rollen nach Least-Privilege (ERP-Supporter ohne Dokumente vs. need-to-know-RAG-Assistenz), durchgesetzt in der DB statt im Prompt, EU-AI-Act-konform | Konzept build-ready | PostgreSQL RLS · JWT · RAG · EU AI Act Art. 50 · Redact-before-Embed |
-| 6 | **Identity-, Geheimnis- & Schlüssel-Management** | Dualer Vault-Ansatz mit zweiter Vertrauenslinie, dokumentiertem Schlüssel-Lebenszyklus, Service-Accounts und scoped-Token-Minting | In Betrieb | Vaultwarden · 1Password · OIDC · MFA · TLS · Append-Only |
-| 7 | **Server-Cluster mit Mesh-VPN & Tenant-Isolation** | Flotte (5 VPS + 2 Bare-Metal CPU/GPU) mit Mesh-VPN, mehrschichtiger Firewall (DOCKER-USER-Layer), Reverse-Proxy, Cloudflare WAF, einheitlichem Hardening; inkl. Domain-Migration .de → .tech (6 Subdomains) | In Betrieb | Bare-Metal & VPS · Netbird · WireGuard · Cloudflare WAF · K3s · Caddy |
-| 8 | **Configuration-Management & Provisionierung** | Zentrales Inventory aller Mesh-Knoten, idempotente Playbooks (Hardening, SSH, Fail2Ban, Backup), Dry-Run-Workflow mit grüner Verifikation | Phase 5 | Ansible · YAML · Jinja2 · Vault-Lookup · Git |
-| 9 | **E2EE-Messaging-Migration** | Vollständige Ablösung von Telegram durch self-hosted Matrix mit Cross-Signing, gehärteter Webhook-API mit Themenkanälen, bewusster Federations-Reduktion | Phasen 1–4 fertig | Matrix-Synapse · Element · matrix-nio · Olm/Megolm · Cross-Signing |
-| 10 | **Backup-, Monitoring- & Observability-Stack** | Append-Only-Backup mit Restore-Verifikation und Offsite-Kopie; Live-Cockpit (SSE) für Fleet-Health, LLM-Spend, Backup-Status, Heartbeat; node_exporter-Flottenabdeckung | In Betrieb | restic · SFTP · PostgreSQL · OpenTelemetry · Prometheus · SSE |
-| 11 | **Job-Discovery- & Lead-Enrichment-Pipeline** | Mehrquellige Pipeline (Apollo, SerpAPI, BA) mit RAG-Sync, Cross-Host-Review-Oberfläche, regelbasierter Auto-Klassifikation (>85 %) plus LLM-Restmenge | In Betrieb | FastAPI · PostgreSQL · Apollo · SerpAPI · BA-API · AnythingLLM |
-| 12 | **DARC-Funnel & Marketing-Properties** | Eigenständige Marketing-Sites (darc-transform.de, darion-ai.de/.tech) plus Lead-Funnel mit Selbstcheck-Logik und CRM-Anbindung | Live | Next.js · Hostinger · Cloudflare · Docker Swarm · CRM-Intake |
-| 13 | **[DARC System](https://darc-system.de) — Reifegrad-Check & Strategie-Workshop** | Geführtes Self-Assessment für Digitalisierung, KI und Compliance: 8 Module über 3 Ebenen (inkl. „Führung mit KI"), Reifegrade 0–4, optionaler NIS-2/KRITIS-Betroffenheits-Check, automatisch erzeugter PDF-Report mit RACI- und Schichtenmodell; begleitender Strategie-Workshop zur Ergebnis-Einordnung und Maßnahmen-Roadmap | Live | Python · WeasyPrint · YAML · GPG · PDF |
-| 14 | **Wissens-gestützte KI-Assistenten — RAG ohne Halluzination** | Chat- und Assistenz-Bots, die ausschließlich aus dem souveränen Wissensspeicher antworten (RAG über pgvector/BGE-M3 + Knowledge-Graph statt Modell-Wissen); Grounding mit „Weiß-ich-nicht"-Fallback statt Raten, plus Dual-LLM/CaMeL-Leitplanken gegen Prompt-Injection und Daten-Poisoning | In Betrieb | RAG · pgvector · BGE-M3 · Neo4j · Dual-LLM/CaMeL · LiteLLM |
-| 15 | **DARION-AI — Souveräne Cloud-Migration & HA-Betrieb** | Verlagerung der kompletten DARION-AI-Umgebung auf eine souveräne, deutsche Cloud: Konsolidierung auf 3 hochverfügbare Kubernetes-Cluster (keine Single-Server), GitOps, verschlüsselte WORM-Backups (Object-Lock, dual-region), gesicherter und **verlustfreier** Cutover je Domäne. Gesichert und nachhaltig von Tag 1. → **[Planung, Durchführung & Tests](./projekte/darion-ai-cloud-migration.md)** | Konzept abgeschlossen | RKE2 · Cilium · ArgoCD · CloudNativePG · Terraform · Velero · OpenTelemetry · Kyverno |
-| 16 | **DARION-AI Meetings — native Meetings, Transkription & Übersetzung** | In die Plattform integriertes Meetings-Modul mit Live-Audio/Video, Aufzeichnung, automatischer Transkription und Zusammenfassung sowie mehrsprachiger Übersetzung (DE/EN/NL) von Transkript und Protokoll, souverän ohne US-Dienste; Einwilligungs- und Aufzeichnungs-Gate, teilnehmergebundene Zugriffsrechte. Welle I (LiveKit-Laufzeit) produktiv, Übersetzungs-Layer gebaut, GPU-gestützte Transkription in Arbeit | Im Ausbau | LiveKit · Whisper · Qwen3 · DeepL · Next.js · PostgreSQL |
-| 17 | **Sicherer Dienstleister-Datenaustausch** | Souveräner Datenaustausch Kunde ⇄ Dienstleister direkt in der Plattform: verschlüsselte Freigabe-Links (Download/Upload) und E-Mail-gebundener Gast-Upload mit Einmalcode, revisionssicherem Audit-Trail und zeitlich begrenzten signierten URLs — Eigenbau statt WeTransfer/DRACOON, echte Datenräume als Ausbaustufe | In Entwicklung | PostgreSQL RLS · SECURITY-DEFINER-RPC · Signed URLs · Supabase Storage · Next.js |
-| 18 | **KI-Schulung & Nachweis — EU AI Act Art. 4** | Schulungs- und Nachweismodul für KI-Kompetenz (AI-Literacy-Pflicht seit 02/2025): drei rollenbasierte Lernpfade (Basis, Management, Power-User) mit Test, automatischem Zertifikat und prüfsicherem Nachweis je Mitarbeiter in der HR-Ansicht; USP ist der integrierte, revisionssichere Nachweis (Hash-Chain-Audit-Log), nicht der Inhalt. Backend vollständig gebaut (Schema, RLS, SECURITY-DEFINER-RPCs, Hash-Chain), Curriculum DE/NL mit 30-Fragen-Test | In Entwicklung | PostgreSQL · Hash-Chain-Audit · WeasyPrint · Entitlements · EU AI Act Art. 4 |
-| 19 | **DARION-AI Shop — Kundenshop-Modul (B2B)** | Produktkatalog mit Stammdaten, Kategorien und Steuer-FK unter account-scoped RLS, gehärteter API und OpenAPI-Spezifikation; Checkout, Bestellungen und Mollie-Zahlung als Folge-Slices | Live | Next.js · PostgreSQL RLS · SECURITY-DEFINER-RPC · OpenAPI · Mollie (geplant) |
-| 20 | **DARION-AI als installierbare PWA mit Web-Push** | Die Business-Suite ist als installierbare Progressive Web App nutzbar (mobiler Zugriff, Offline-Route) mit In-App-Web-Push für Echtzeit-Benachrichtigungen ohne zusätzliche App; Push-Subscriptions je Mandant unter RLS | Live | Next.js PWA · Service Worker · Web-Manifest · VAPID/web-push · Supabase RLS |
-| 21 | **DARION-AI Marketing- & Newsletter-Automation** | Nativer Versand von Newslettern und Kampagnen direkt aus der Plattform: Double-Opt-in, Drip-Sequenzen, Lead-Scoring, RFC-8058-One-Click-Abmeldung und eigene Suppression-Pipeline über eigenen Mailserver — kein Fremd-Subprozessor | Live | Next.js · PostgreSQL RLS · Mailcow (DKIM/VERP) · Postfix · postal-mime |
-| 22 | **DARION-AI Buchhaltung — vorbereitende Buchhaltung & DATEV-Export** | Beleg-Import (ZUGFeRD-Parser), Buchungserfassung, GoBD-konforme Festschreibung und DATEV-EXTF-Export mit Freigabe-Workflow; Modul gebaut, getestet und freigeschaltet | Live | Next.js · PostgreSQL RLS · ZUGFeRD · GoBD-Festschreibung · DATEV-EXTF |
-| 23 | **DARION-AI Berichte (Reporting) — Dashboards & Auswertungen** | Auswertungsmodul mit Dashboards, Reports und Kennzahlen über echte Aggregate aus Finanzen/Projekte/ISMS, planbaren Report-Runs und Export; Modul gebaut, getestet und freigeschaltet | Live | Next.js · PostgreSQL RLS · Aggregations-Services · Report-Runs |
-| 24 | **KIHelpDesk — KI-gestützter IT-Service-Desk für KMU** | IT-Hilfe für Betriebe ohne eigene IT-Abteilung, als Ausbau der DARION-AI-Module Tickets, IT-Management und Wissen: Mitarbeitende stellen ihre Frage, Antworten kommen aus einer gepflegten Wissensbasis mit Quellenangabe, ungelöste Fälle werden mit Zusammenfassung an die zuständige Person übergeben; mandantengetrennt in der Datenbank, KI-Logik als eigener Dienst hinter versioniertem Vertrag; Rechtsrahmen (EU AI Act Art. 50, DSGVO) recherchiert und als Konstruktionsanforderung aufgenommen; Telefonie und Automation als spätere Ausbaustufen | Konzept, Grundentscheidungen getroffen | Next.js · PostgreSQL RLS · FastAPI · RAG · MCP · LLM-API |
-| 25 | **Control4you — Plattform für weltweit verteilte Wasseraufbereitungscontainer** | Zentrale Steuer- und Überwachungsplattform nach dem Grundsatz „die Zentrale beantragt, der Container entscheidet, Safety bleibt in der SPS": serverseitiger Kommandokatalog mit Risikoklassen, Vier-Augen-Freigabe, Passkey-Pflicht mit Step-up für riskante Befehle, Mandantentrennung in der Datenbank (FORCE RLS), Geräte-Gateway nur im Mesh mit mTLS; 13-stufige Sicherheitskette (SAST, Geheimnisse, Schwachstellen, SBOM, Abbildprüfung) mit versiegelten Belegen je Lauf, Totmannschalter für jeden Automaten, CRA-Meldeweg vorbereitet | Fundament und Slices 1–2 gebaut | Go · NATS · PostgreSQL RLS · Keycloak/Passkeys · mTLS · NetBird · Forgejo Actions · trivy/gosec/govulncheck · CycloneDX |
-| 26 | **Clentaro — Koordinationsschicht für MVZ und Praxen** | Produktthese „CareLoop": Versorgung als Strom aus Erwartungen, Verantwortlichkeiten, Übergaben und Abschlüssen („Wer hat gerade den Ball?"). Arbeitet neben dem bestehenden Praxisverwaltungssystem und ersetzt es nicht: keine Abrechnung, kein eRezept, keine medizinische Ersteinschätzung. Architektur: kanonisches Domänenmodell mit austauschbaren Adaptern am Rand (GDT als Einstieg, FHIR R4 als Projektion), Mandantentrennung per FORCE RLS und eigener Datenbank-Cluster je Kunde. Betrieb als Dienst im Inland, eigener Sicherheitsnachweis als Ziel (ISO 27001, danach BSI C5). Jede Lieferung wird unabhängig mit Messungen und Negativproben geprüft, bevor Fachfunktionen entstehen | In Entwicklung | Kotlin · Spring Boot · PostgreSQL RLS · Flyway · FHIR R4 · GDT |
-| 27 | **Aquakultur-KI — Kamera- und Sensor-Intelligenz für Kreislaufanlagen** | Gemeinsamer Ereignis-Stack für Wasser-Container und Garnelenzucht: Kamera-Ereignisse über Frigate mit MQTT, Über-Wasser-Kamera zur Zählung und Längenmessung, lizenzsichere Detektoren (Apache-2.0) und eigene Modelle mit Messbank; zentrale KI für Zeitreihen, Prognosen und Berichte ausschließlich beobachtend und empfehlend, nie als Aktor; Sicherheit über harte Interlocks ohne Rechner; Rechtsrahmen (EU AI Act, CRA, Tierschutz) recherchiert und entschieden | Konzept, Entscheidungen getroffen | Frigate · MQTT · ONVIF Profile T · RT-DETR/RF-DETR · VictoriaMetrics · CloudNativePG · Chronos-2 |
-| 28 | **Betriebs-Wächter — Totmannschalter für jeden Automaten** | Bauprinzip für Skripte, Cronjobs und Dienste: sicher, nachhaltig, modular, flexibel, gemonitored, reviewt. Jeder Automat schreibt einen Zeitstempel, ein Wächter alarmiert bei Überalterung über Push und E2EE-Matrix und meldet die Entwarnung; Flotten-Audit deckte stille Ausfälle auf, die ein Erfolgslog jahrelang verdeckt hätte („ein grüner Lauf ist kein Ergebnis") | In Betrieb | healthchecks · ntfy · Matrix E2EE · Bash · cron/systemd · Prometheus |
+| 1 | **DARION-AI-Core: souveräne KI-Plattform auf eigener Hardware** | Fundament aller aktuellen Entwicklungen: eigene dedizierte Server für Kern, Kommunikation, Coding und Test, dazu ein GPU-Pool für Inferenz, Feintuning, Evaluation und Training. Offene Modelle laufen lokal ohne Cloud-Fallback, verschlüsselte Datenträger, Mesh-VPN, Totmannschalter für jeden Automaten; löst den bisherigen VPS-Cluster ab | Im Aufbau, Kern und GPU-Inferenz laufen | Bare-Metal · LUKS · nftables · WireGuard · vLLM · LiteLLM · Forgejo |
+| 2 | **TINA: KI-Koordinatorin per Chat** | Nimmt Entwicklungsaufträge im Chat an und koordiniert die passenden Modelle für die Umsetzung. Gewaltenteilung: ein unabhängiges Modell prüft jedes Ergebnis, eine Freigabe-Schranke trennt Werkbank und Code, übernommen wird nur als Pull-Request, nie per Auto-Merge. Nachfolgerin der ersten Coding-Plattform (Pilot-Loop 2026) | Oberfläche und Freigabe-Schranke live, erster Produktivauftrag in Vorbereitung | Python · FastAPI · Temporal · PostgreSQL · PWA · MCP |
+| 3 | **WYPS79: eigenes Sprachmodell** | Selbst trainiertes Modell ohne fremde Gewichte, zweiteilig: ein kleines deutsches Steuermodell und ein größeres zweisprachiges Modell. Lernt aus eigenen, geprüften Projekten, nicht aus Ausgaben fremder Modelle; Stufenplan 125 M bis 1 B Parameter, eigener Tokenizer (64 k). Spezialisierung WYPS79-SEC für Sicherheitsprüfung mit harten Abnahmegrenzen (0 kritische Fehler) und getrennt verwahrtem Prüfsatz; Prüfpaket gebaut (74 Tests, 65/65 Mutanten getötet) | Pilot-Training in Vorbereitung | GPU-Training · eigener Tokenizer · Holdout-Trennung · Mutationstests |
+| 4 | **DARION-AI_v2: Business OS im Neuaufbau** | CRM, Projekte, Wissen und Abrechnung in einem Arbeitsraum; Mandantentrennung per erzwungener Row-Level-Security, alle Funktionen auch über MCP erreichbar, eigene KI auf eigener GPU-Infrastruktur, öffentliche Klickdemo auf [darion-ai.de](https://darion-ai.de) | Im Neuaufbau (Entwicklungspilot) | Fastify 5 · React 19 · Vite · PostgreSQL 17 FORCE RLS · MCP SDK · OAuth |
+| 5 | **[WICONU](https://wiconu.com): sichere Kommunikation** | Ende-zu-Ende-verschlüsselte Kommunikation mit Projekträumen, gemeinsamen Aufgaben und bewusster Unterstützung durch Tina; native iOS-App und Web-Zugang, entwickelt in Deutschland. Nachfolger der bisherigen self-hosted Matrix-Umgebung | Interner Pilot, iOS-App in Entwicklung | E2EE · iOS (nativ) · Web-Client · Passkeys (geplant) |
+| 6 | **DARION-AI v1 (2024 bis 2026): abgelöst durch v2** | Erste Generation der Business-Suite mit 24 Fachmodulen, davon 21 freigeschaltet (u. a. Finanzen, Buchhaltung mit DATEV-Export, Berichte, Shop, Newsletter-Automation, PWA mit Web-Push, ISMS, DSGVO); Meetings, sicherer Datenaustausch und KI-Schulung nach EU AI Act Art. 4 im Ausbau. Postfach, Personal und Sprach-KI gehen in v2 über | Abgelöst (12/2026) | Next.js · PostgreSQL RLS · K3s · CloudNativePG · RAG · OpenTelemetry |
+| 7 | **Eigene CI und Code-Hosting** | Self-hosted Forgejo mit eigenen Runner-VMs auf dediziertem Server; Builds, Tests und Sicherheitsprüfungen laufen auf eigener Hardware statt in fremden CI-Diensten | In Betrieb (12/2026) | Forgejo · Forgejo Actions · VMs · Totmannschalter |
+| 8 | **Wissens-Architektur & Self-Hosted-Wiki** | Souveräner Knowledge-Hub auf Outline (docs.darion-ai.tech) mit SSO und Federation zum Agenten-Wissensspeicher | Produktiv | Outline · Keycloak · Cloudflare Access · PostgreSQL · MinIO |
+| 9 | **KI-Governance — Supporter ⇄ Assistenz** | Hart getrennte interne KI-Rollen nach Least-Privilege (ERP-Supporter ohne Dokumente vs. need-to-know-RAG-Assistenz), durchgesetzt in der DB statt im Prompt, EU-AI-Act-konform | Konzept build-ready | PostgreSQL RLS · JWT · RAG · EU AI Act Art. 50 · Redact-before-Embed |
+| 10 | **Identity-, Geheimnis- & Schlüssel-Management** | Dualer Vault-Ansatz mit zweiter Vertrauenslinie, dokumentiertem Schlüssel-Lebenszyklus, Service-Accounts und scoped-Token-Minting | In Betrieb | Vaultwarden · 1Password · OIDC · MFA · TLS · Append-Only |
+| 11 | **Configuration-Management & Provisionierung** | Zentrales Inventory aller Mesh-Knoten, idempotente Playbooks (Hardening, SSH, Fail2Ban, Backup), Dry-Run-Workflow mit grüner Verifikation | Phase 5 | Ansible · YAML · Jinja2 · Vault-Lookup · Git |
+| 12 | **Backup-, Monitoring- & Observability-Stack** | Append-Only-Backup mit Restore-Verifikation und Offsite-Kopie; Live-Cockpit (SSE) für Fleet-Health, LLM-Spend, Backup-Status, Heartbeat; node_exporter-Flottenabdeckung | In Betrieb | restic · SFTP · PostgreSQL · OpenTelemetry · Prometheus · SSE |
+| 13 | **Job-Discovery- & Lead-Enrichment-Pipeline** | Mehrquellige Pipeline (Apollo, SerpAPI, BA) mit RAG-Sync, Cross-Host-Review-Oberfläche, regelbasierter Auto-Klassifikation (>85 %) plus LLM-Restmenge | In Betrieb | FastAPI · PostgreSQL · Apollo · SerpAPI · BA-API · AnythingLLM |
+| 14 | **DARC-Funnel & Marketing-Properties** | Eigenständige Marketing-Sites (darc-transform.de, darion-ai.de/.tech, wichert.ai, wiconu.com) plus Lead-Funnel mit Selbstcheck-Logik und CRM-Anbindung | Live | Next.js · Static Sites · Cloudflare · Docker Swarm · CRM-Intake |
+| 15 | **[DARC System](https://darc-system.de) — Reifegrad-Check & Strategie-Workshop** | Geführtes Self-Assessment für Digitalisierung, KI und Compliance: 8 Module über 3 Ebenen (inkl. „Führung mit KI"), Reifegrade 0–4, optionaler NIS-2/KRITIS-Betroffenheits-Check, automatisch erzeugter PDF-Report mit RACI- und Schichtenmodell; begleitender Strategie-Workshop zur Ergebnis-Einordnung und Maßnahmen-Roadmap | Live | Python · WeasyPrint · YAML · GPG · PDF |
+| 16 | **Wissens-gestützte KI-Assistenten — RAG ohne Halluzination** | Chat- und Assistenz-Bots, die ausschließlich aus dem souveränen Wissensspeicher antworten (RAG über pgvector/BGE-M3 + Knowledge-Graph statt Modell-Wissen); Grounding mit „Weiß-ich-nicht"-Fallback statt Raten, plus Dual-LLM/CaMeL-Leitplanken gegen Prompt-Injection und Daten-Poisoning | In Betrieb | RAG · pgvector · BGE-M3 · Neo4j · Dual-LLM/CaMeL · LiteLLM |
+| 17 | **DARION-AI — Souveräne Cloud-Migration & HA-Betrieb** | Verlagerung der kompletten DARION-AI-Umgebung auf eine souveräne, deutsche Cloud: Konsolidierung auf 3 hochverfügbare Kubernetes-Cluster (keine Single-Server), GitOps, verschlüsselte WORM-Backups (Object-Lock, dual-region), gesicherter und **verlustfreier** Cutover je Domäne. Gesichert und nachhaltig von Tag 1. → **[Planung, Durchführung & Tests](./projekte/darion-ai-cloud-migration.md)** | Konzept, Zielbild auf eigene dedizierte Server umgestellt (11/2026) | RKE2 · Cilium · ArgoCD · CloudNativePG · Terraform · Velero · OpenTelemetry · Kyverno |
+| 18 | **KIHelpDesk — KI-gestützter IT-Service-Desk für KMU** | IT-Hilfe für Betriebe ohne eigene IT-Abteilung, als Ausbau der DARION-AI-Module Tickets, IT-Management und Wissen: Mitarbeitende stellen ihre Frage, Antworten kommen aus einer gepflegten Wissensbasis mit Quellenangabe, ungelöste Fälle werden mit Zusammenfassung an die zuständige Person übergeben; mandantengetrennt in der Datenbank, KI-Logik als eigener Dienst hinter versioniertem Vertrag; Rechtsrahmen (EU AI Act Art. 50, DSGVO) recherchiert und als Konstruktionsanforderung aufgenommen; Telefonie und Automation als spätere Ausbaustufen | Konzept, Grundentscheidungen getroffen | Next.js · PostgreSQL RLS · FastAPI · RAG · MCP · LLM-API |
+| 19 | **Control4you — Plattform für weltweit verteilte Wasseraufbereitungscontainer** | Zentrale Steuer- und Überwachungsplattform nach dem Grundsatz „die Zentrale beantragt, der Container entscheidet, Safety bleibt in der SPS": serverseitiger Kommandokatalog mit Risikoklassen, Vier-Augen-Freigabe, Passkey-Pflicht mit Step-up für riskante Befehle, Mandantentrennung in der Datenbank (FORCE RLS), Geräte-Gateway nur im Mesh mit mTLS; 13-stufige Sicherheitskette (SAST, Geheimnisse, Schwachstellen, SBOM, Abbildprüfung) mit versiegelten Belegen je Lauf, Totmannschalter für jeden Automaten, CRA-Meldeweg vorbereitet | Pausiert (10/2026), Fundament und Slices 1–2 gebaut | Go · NATS · PostgreSQL RLS · Keycloak/Passkeys · mTLS · NetBird · Forgejo Actions · trivy/gosec/govulncheck · CycloneDX |
+| 20 | **Clentaro — Koordinationsschicht für MVZ und Praxen** | Produktthese „CareLoop": Versorgung als Strom aus Erwartungen, Verantwortlichkeiten, Übergaben und Abschlüssen („Wer hat gerade den Ball?"). Arbeitet neben dem bestehenden Praxisverwaltungssystem und ersetzt es nicht: keine Abrechnung, kein eRezept, keine medizinische Ersteinschätzung. Architektur: kanonisches Domänenmodell mit austauschbaren Adaptern am Rand (GDT als Einstieg, FHIR R4 als Projektion), Mandantentrennung per FORCE RLS und eigener Datenbank-Cluster je Kunde. Betrieb als Dienst im Inland, eigener Sicherheitsnachweis als Ziel (ISO 27001, danach BSI C5). Jede Lieferung wird unabhängig mit Messungen und Negativproben geprüft, bevor Fachfunktionen entstehen | Pausiert (10/2026) | Kotlin · Spring Boot · PostgreSQL RLS · Flyway · FHIR R4 · GDT |
+| 21 | **Aquakultur-KI — Kamera- und Sensor-Intelligenz für Kreislaufanlagen** | Gemeinsamer Ereignis-Stack für Wasser-Container und Garnelenzucht: Kamera-Ereignisse über Frigate mit MQTT, Über-Wasser-Kamera zur Zählung und Längenmessung, lizenzsichere Detektoren (Apache-2.0) und eigene Modelle mit Messbank; zentrale KI für Zeitreihen, Prognosen und Berichte ausschließlich beobachtend und empfehlend, nie als Aktor; Sicherheit über harte Interlocks ohne Rechner; Rechtsrahmen (EU AI Act, CRA, Tierschutz) recherchiert und entschieden | Konzept, Entscheidungen getroffen | Frigate · MQTT · ONVIF Profile T · RT-DETR/RF-DETR · VictoriaMetrics · CloudNativePG · Chronos-2 |
+| 22 | **Betriebs-Wächter — Totmannschalter für jeden Automaten** | Bauprinzip für Skripte, Cronjobs und Dienste: sicher, nachhaltig, modular, flexibel, gemonitored, reviewt. Jeder Automat schreibt einen Zeitstempel, ein Wächter alarmiert bei Überalterung über Push und meldet die Entwarnung; Flotten-Audit deckte stille Ausfälle auf, die ein Erfolgslog jahrelang verdeckt hätte („ein grüner Lauf ist kein Ergebnis") | In Betrieb | healthchecks · ntfy · Bash · cron/systemd · Prometheus |
 
 ---
 
@@ -120,8 +133,8 @@ flowchart TD
 
 | Produkt | Zusammenfassung | Mehrwert | Status |
 |---------|-----------------|----------|--------|
-| **[DARC One](https://darc-transform.de/darc-one/)** | Souveräner, self-hosted KI-Assistent für den regulierten Mittelstand (Kanzleien, Praxen, Versicherungsvermittler), erreichbar per Telefon, Web-Chat und Matrix | Compliance als technische Eigenschaft statt Dokumentation: Governance-Gate vor jeder Aktion, belegte Auskünfte statt Halluzination, signiertes Audit-Log, Read-only-Konnektoren (z. B. DATEV), Human-in-the-Loop, EU-AI-Act-konform ab Tag 1 | Live |
-| **DARC Suite** | Self-hosted Business-Suite für KMU mit CRM, Projekten, HR, Recruiting und Rechnungsstellung, betrieben und gehärtet auf eigener Infrastruktur in Deutschland | Deckt die operativen Kernprozesse vom Vertrieb bis zur Faktura in einer souveränen Umgebung ohne US-Cloud ab, mit gehärtetem Betrieb (Least-Privilege, Backups, Monitoring) | In Betrieb |
+| **[DARC One](https://darc-transform.de/darc-one/)** | Souveräner, self-hosted KI-Assistent für den regulierten Mittelstand (Kanzleien, Praxen, Versicherungsvermittler), erreichbar per Telefon und Web-Chat | Compliance als technische Eigenschaft statt Dokumentation: Governance-Gate vor jeder Aktion, belegte Auskünfte statt Halluzination, signiertes Audit-Log, Read-only-Konnektoren (z. B. DATEV), Human-in-the-Loop, EU-AI-Act-konform ab Tag 1 | Live |
+| **[DARC Suite](https://darc-suite.de)** | Self-hosted Business-Suite für KMU mit CRM, Projekten, HR, Recruiting und Rechnungsstellung, betrieben und gehärtet auf eigener Infrastruktur in Deutschland | Deckt die operativen Kernprozesse vom Vertrieb bis zur Faktura in einer souveränen Umgebung ohne US-Cloud ab, mit gehärtetem Betrieb (Least-Privilege, Backups, Monitoring) | In Betrieb |
 | **[DARC System](https://darc-system.de)** | Geführter Reifegrad-Check für Digitalisierung, KI und Compliance (8 Module über 3 Ebenen) mit automatischem PDF-Report und begleitendem Strategie-Workshop | Objektive Standortbestimmung inkl. NIS-2/KRITIS-Betroffenheit und konkreter Maßnahmen-Roadmap statt Bauchgefühl | Live |
 
 ---
@@ -173,6 +186,7 @@ flowchart TD
 ![MCP](https://img.shields.io/badge/MCP-7C3AED?style=flat)
 ![Langfuse](https://img.shields.io/badge/Langfuse-7C3AED?style=flat)
 ![BGE-M3 Embeddings](https://img.shields.io/badge/BGE--M3_Embeddings-7C3AED?style=flat)
+![WYPS79 eigenes Modell](https://img.shields.io/badge/WYPS79_eigenes_Modell-7C3AED?style=flat)
 
 **Cloud · Kubernetes · IaC**
 
@@ -209,8 +223,8 @@ flowchart TD
 
 **Kommunikation & Tooling**
 
-![Matrix-Synapse](https://img.shields.io/badge/Matrix--Synapse-000000?style=flat&logo=matrix&logoColor=white)
-![Element](https://img.shields.io/badge/Element-0DBD8B?style=flat&logo=element&logoColor=white)
+![Forgejo](https://img.shields.io/badge/Forgejo-FB923C?style=flat&logo=forgejo&logoColor=white)
+![WICONU E2EE](https://img.shields.io/badge/WICONU_E2EE-1F2937?style=flat)
 ![Outline](https://img.shields.io/badge/Outline-0E1318?style=flat)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
 
