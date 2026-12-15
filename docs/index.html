@@ -155,7 +155,7 @@
       "name": "Welche Entwicklungsprojekte betreibt Frank Wichert aktuell?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Im Mittelpunkt stehen DARION-AI-Core (souveräne KI-Plattform auf eigenen dedizierten Servern und eigenem GPU-Pool, offene Modelle lokal ohne Cloud-Fallback), TINA (KI-Koordinatorin per Chat, die Entwicklungsaufträge an Modelle verteilt, jedes Ergebnis unabhängig prüfen lässt und nur per Pull-Request übernimmt) und WYPS79 (eigenes Sprachmodell von DARC, von Grund auf selbst trainiert ohne fremde Gewichte und ohne Basismodell eines Drittanbieters, erste Stufe mit 125 M Parametern im Training, mit Sicherheits-Spezialisierung WYPS79-SEC). Dazu DARION-AI_v2 als Business OS im Neuaufbau und WICONU für Ende-zu-Ende-verschlüsselte Kommunikation; insgesamt 22 Eigenentwicklungen seit 08/2024. Vollständiger Katalog auf GitHub."
+        "text": "Im Mittelpunkt stehen DARION-AI-Core (souveräne KI-Plattform auf eigenen dedizierten Servern und eigenem GPU-Pool, offene Modelle lokal ohne Cloud-Fallback), TINA (KI-Koordinatorin per Chat, die Entwicklungsaufträge an Modelle verteilt, jedes Ergebnis unabhängig prüfen lässt und nur per Pull-Request übernimmt) und WYPS79 (eigenes Sprachmodell von DARC, von Grund auf selbst trainiert ohne fremde Gewichte und ohne Basismodell eines Drittanbieters, erste Stufe mit 125 M Parametern im Training, mit Sicherheits-Spezialisierung WYPS79-SEC). Dazu DARION-AI_v2 als Business OS im Neuaufbau und WICONU für Ende-zu-Ende-verschlüsselte Kommunikation; insgesamt 23 Eigenentwicklungen seit 08/2024. Vollständiger Katalog auf GitHub."
       }
     },
     {
@@ -256,7 +256,7 @@
   .idx, .per { font-size: 12.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-text); margin-bottom: 14px; }
   .otags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .otags span, .pill { font-size: 13px; color: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; background: var(--paper); }
-  .prod { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .prod { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .status { display: inline-block; vertical-align: middle; margin-left: 8px; font-family: var(--sans); font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); border: 1px solid var(--gold); border-radius: 999px; padding: 3px 10px; }
 
   /* DARION-Block */
@@ -512,14 +512,14 @@
         <div class="sec-head">
           <span class="eyebrow">Portfolio</span>
           <h2>Was ich in zwei Jahren aufgebaut habe.</h2>
-          <p>22 Eigenentwicklungen seit 08/2024, als Lead Architect mit einem Kernteam. Eigenentwicklung mit Pilotkunden, Multi-Tenancy als Fundament, Sicherheit und Compliance von Beginn an.</p>
+          <p>23 Eigenentwicklungen seit 08/2024, als Lead Architect mit einem Kernteam. Eigenentwicklung mit Pilotkunden, Multi-Tenancy als Fundament, Sicherheit und Compliance von Beginn an.</p>
         </div>
         <a class="catlink" href="https://github.com/frank-wichert">Vollständiger Katalog auf GitHub →</a>
       </div>
       <div class="pf-summary">
         <span class="sumchip"><b>6</b> KI &amp; Agenten</span>
         <span class="sumchip"><b>7</b> Infrastruktur &amp; Security</span>
-        <span class="sumchip"><b>5</b> Plattform &amp; Module</span>
+        <span class="sumchip"><b>6</b> Plattform &amp; Module</span>
         <span class="sumchip"><b>4</b> Wissen &amp; Delivery</span>
       </div>
 
@@ -548,9 +548,10 @@
           </ul>
         </div>
         <div class="dev-group">
-          <div class="dg-head">Plattform &amp; Fachmodule <span>5</span></div>
+          <div class="dg-head">Plattform &amp; Fachmodule <span>6</span></div>
           <ul class="dev">
             <li><span class="dn">DARION-AI_v2</span><span class="dd">Business OS im Neuaufbau: CRM, Projekte, Wissen, Abrechnung, FORCE RLS, volle MCP-Anbindung, eigene KI</span><span class="ds">Neuaufbau</span></li>
+            <li><span class="dn">DARC-HUB</span><span class="dd">lokale Unternehmenszentrale mit KI-Assistenz auf dem eigenen Mac: Aufgaben, Mails, Kunden, Projekte, Finanzen, Wissen; lokale Sprachmodelle, Freigaben statt Blackbox, jede Handlung im Protokoll</span><span class="ds live">Live, Beta</span></li>
             <li><span class="dn">DARION-AI v1</span><span class="dd">erste Generation mit 24 Fachmodulen (21 freigeschaltet), u. a. Buchhaltung mit DATEV-Export, Berichte, Shop, Newsletter, PWA</span><span class="ds">Abgelöst 12/2026</span></li>
             <li><span class="dn">Souveräne Cloud-Migration &amp; HA</span><span class="dd">3 hochverfügbare Cluster, GitOps, WORM-Backups, verlustfreier Cutover</span><span class="ds">Zielbild: eigene Server</span></li>
             <li><span class="dn">Control4you</span><span class="dd">Plattform für verteilte Wasseraufbereitungscontainer: Kommandokatalog mit Freigaben, Passkeys, mTLS-Gateway, 13-stufige Sicherheitskette</span><span class="ds">Pausiert</span></li>
@@ -642,6 +643,10 @@
         <h2>Weitere Produkte der DARC Management UG.</h2>
       </div>
       <div class="prod" style="margin-top:8px">
+        <div class="card">
+          <h3>DARC-HUB <span class="status">Live · Beta</span></h3>
+          <p>Lokale Unternehmenszentrale mit KI-Assistenz für Selbstständige und kleine Firmen: Aufgaben, Mails, Kunden, Projekte, Finanzen und Wissen auf dem eigenen Mac. Lokale Sprachmodelle, Freigaben statt Blackbox, jede Handlung im Protokoll.</p>
+        </div>
         <div class="card">
           <h3>DARC One <span class="status">Live</span></h3>
           <p>Souveräner, self-hosted KI-Assistent für den regulierten Mittelstand, erreichbar per Telefon und Web-Chat. Governance-Gate vor jeder Aktion, signiertes Audit-Log, EU-AI-Act-konform ab Tag eins.</p>
